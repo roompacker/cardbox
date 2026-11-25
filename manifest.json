@@ -1,0 +1,18 @@
+{
+  "id": "/cardbox/",
+  "name": "카드박스",
+  "short_name": "카드박스",
+  "description": "카드뉴스를 만들고 바로 인스타에 올리는 앱",
+  "start_url": "/cardbox/",
+  "scope": "/cardbox/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F3F6",
+  "theme_color": "#3D5AFE",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
