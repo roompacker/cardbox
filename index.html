@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>카드박스</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#3D5AFE">
+<meta name="theme-color" content="#F3F3F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131317" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="icon-192.png">
@@ -15,13 +16,13 @@
 /* ===== 색상 변수 (밝은/어두운 화면) ===== */
 :root{
   --bg:#F3F3F6; --surface:#FFFFFF; --ink:#222226; --sub:#6B6B75; --line:#E2E2E8;
-  --accent:#3D5AFE; --accent-ink:#FFFFFF; --soft:#EEF0FF;
+  --accent:#4A5068; --accent-ink:#FFFFFF; --soft:#E9EAEF;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root{
     --bg:#131317; --surface:#1D1D23; --ink:#F2F2F5; --sub:#A0A0AA; --line:#33333C;
-    --accent:#7C8CFF; --accent-ink:#101018; --soft:#262A44;
+    --accent:#C3C7D4; --accent-ink:#17171C; --soft:#2A2C35;
     color-scheme:dark;
   }
 }
@@ -92,7 +93,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   background:var(--surface);border-top:1px solid var(--line);z-index:10}
 .bar button{flex:1;border:0;border-radius:12px;padding:15px 8px;font-size:16px;font-weight:700}
 .bar .save{background:var(--bg);border:1px solid var(--line)}
-.bar .insta{flex:1.4;background:linear-gradient(90deg,#F58529,#DD2A7B,#8134AF);color:#fff}
+.bar .insta{flex:1.4;background:linear-gradient(90deg,#D9A38B,#C48A9E);color:#fff}
 .bar button:disabled{opacity:.6}
 
 /* ===== 설치 안내 ===== */
