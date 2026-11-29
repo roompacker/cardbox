@@ -1,6 +1,6 @@
 /* ===== 카드박스 서비스워커 =====
    고칠 때마다 아래 버전 숫자를 올려야 새 내용이 반영돼요 */
-const CACHE = 'cardbox-v2';
+const CACHE = 'cardbox-v3';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 // 설치: 앱 기본 파일 저장

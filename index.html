@@ -87,6 +87,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .check input{width:20px;height:20px;accent-color:var(--accent)}
 .hidden{display:none !important}
 
+.warn{margin-top:8px;padding:10px 12px;border-radius:10px;background:#FFF1E6;color:#8A4B1F;font-size:13.5px;line-height:1.5}
+@media (prefers-color-scheme:dark){.warn{background:#3A2A1E;color:#F3C9A6}}
+
 /* ===== 하단 고정 버튼 ===== */
 .bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;
   padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
@@ -174,6 +177,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     <div class="btns" style="margin-top:6px">
       <button class="btn" id="boldBtn"><b>굵게</b> 만들기</button>
     </div>
+    <div class="warn hidden" id="fitWarn">⚠️ 글이 너무 길어서 카드에 다 안 들어가요. 글을 조금 줄이거나 다음 카드로 나눠 주세요.</div>
     <div class="hint">굵게 할 문장을 손가락으로 길게 눌러 선택한 뒤 [굵게 만들기]를 누르세요.<br>문장 앞뒤에 **별표 두 개**가 붙으면 성공이에요.</div>
   </div>
 
@@ -454,44 +458,67 @@ function drawCard(ctx, i){
     const g = ctx.createLinearGradient(0, H * 0.35, 0, H);
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.78)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    const ts = 88, bs = 42;
-    const tl = titleLayout(ctx, c.title, ts, MAXW - 28);
-    const bl = layoutRich(ctx, c.body, MAXW, bs, 500, 800);
-    const th = titleHeight(tl, ts), bh = c.body ? linesHeight(bl, bs, 1.55) : 0;
-    let y = H - 130 - bh - (bh ? 44 : 0) - th;
+    // 글이 길면 글씨를 자동으로 줄여서 모두 들어가게
+    let ts, bs, tl, bl, th, bh, y, fit = false;
+    for(const [t, b] of [[88,42],[88,38],[80,36],[76,34],[72,32],[68,30],[64,28],[60,26]]){
+      ts = t; bs = b;
+      tl = titleLayout(ctx, c.title, ts, MAXW - 28);
+      bl = layoutRich(ctx, c.body, MAXW, bs, 500, 800);
+      th = titleHeight(tl, ts); bh = c.body ? linesHeight(bl, bs, 1.55) : 0;
+      y = H - 130 - bh - (bh ? 44 : 0) - th;
+      if(y >= 150){ fit = true; break; }
+    }
+    y = Math.max(y, 150);
     y = drawTitle(ctx, tl, PAD, y, ts);
-    if(bh) drawLines(ctx, bl, PAD, y + 34, bs, 1.55, '#FFFFFF', 500, 800);
+    if(bh) drawLines(ctx, bl, PAD, y + 34, bs, 1.55, '#FFFFFF', 500, 800, H - 100);
     drawPageBadge(ctx, i);
     drawHandle(ctx, 'rgba(255,255,255,.75)');
-    return;
+    return fit;
   }
 
   if(c.type === 'text'){
     // 글만: 밝은 종이 배경
     ctx.fillStyle = '#FBFAF6'; ctx.fillRect(0, 0, W, H);
-    const ts = 72, bs = 44;
+    const ts = 72;
     const tl = titleLayout(ctx, c.title, ts, MAXW - 28);
-    let y = drawTitle(ctx, tl, PAD, 170, ts);
-    const bl = layoutRich(ctx, c.body, MAXW, bs, 500, 800);
+    let bs, bl, fit = false, top = 170;
+    for(const b of [44,42,40,38,36,34,32,30,28,26]){
+      bs = b;
+      top = b <= 34 ? 120 : 170;
+      bl = layoutRich(ctx, c.body, MAXW, bs, 500, 800);
+      const endT = top + tl.length * (ts * 1.32 + 10);
+      if(endT + (tl.length ? 60 : 0) + linesHeight(bl, bs, 1.65) <= H - 120){ fit = true; break; }
+    }
+    let y = drawTitle(ctx, tl, PAD, top, ts);
     drawLines(ctx, bl, PAD, y + (tl.length ? 60 : 0), bs, 1.65, '#2A2A2E', 500, 800, H - 120);
     drawPageBadge(ctx, i);
     drawHandle(ctx, '#9A9AA5');
-    return;
+    return fit;
   }
 
   // 기본: 위 사진 + 노란 제목 + 아래 본문 (올려주신 화면 스타일)
-  const PH = 760;
-  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
-  drawPhoto(ctx, c, 0, 0, W, PH);
-  const ts = 64, bs = 40;
+  // 글이 길면 ① 사진을 조금 줄이고 ② 그래도 길면 글씨를 줄여서 모두 들어가게
+  const ts = 64;
   const tl = titleLayout(ctx, c.title, ts, MAXW - 28);
   const th = titleHeight(tl, ts);
+  const plans = [[760,40],[700,40],[640,40],[580,40]];
+  [38,36,34,32,30,28,26].forEach(b => [580,520,460].forEach(ph => plans.push([ph,b])));
+  let PH, bs, bl, fit = false;
+  for(const [ph, b] of plans){
+    PH = ph; bs = b;
+    bl = layoutRich(ctx, c.body, MAXW, bs, 500, 800);
+    const ty = tl.length ? PH - th + ts * 0.66 : PH + 40;
+    const endT = ty + tl.length * (ts * 1.32 + 10);
+    if(endT + 46 + linesHeight(bl, bs, 1.62) <= H - 110){ fit = true; break; }
+  }
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+  drawPhoto(ctx, c, 0, 0, W, PH);
   let y = tl.length ? PH - th + ts * 0.66 : PH + 40;
   y = drawTitle(ctx, tl, PAD, y, ts);
-  const bl = layoutRich(ctx, c.body, MAXW, bs, 500, 800);
   drawLines(ctx, bl, PAD, y + 46, bs, 1.62, '#2A2A2E', 500, 800, H - 110);
   drawPageBadge(ctx, i);
   drawHandle(ctx, '#A0A0AA');
+  return fit;
 }
 
 /* =========================================
@@ -533,15 +560,17 @@ function buildStrip(){
 let rafMain = false, rafAll = false;
 function scheduleMain(){
   if(rafMain) return; rafMain = true;
-  requestAnimationFrame(() => { rafMain = false; try{ drawCard(mainCtx, cur); refreshThumb(cur); }catch(e){ console.error(e); } });
+  requestAnimationFrame(() => { rafMain = false; try{ showFit(drawCard(mainCtx, cur)); refreshThumb(cur); }catch(e){ console.error(e); } });
 }
 function scheduleAll(){
   if(rafAll) return; rafAll = true;
   requestAnimationFrame(() => {
     rafAll = false;
-    try{ drawCard(mainCtx, cur); buildStrip(); syncEditor(); }catch(e){ console.error(e); }
+    try{ showFit(drawCard(mainCtx, cur)); buildStrip(); syncEditor(); }catch(e){ console.error(e); }
   });
 }
+
+function showFit(fit){ $('fitWarn').classList.toggle('hidden', fit !== false); }
 
 function syncEditor(){
   const c = state.cards[cur];
