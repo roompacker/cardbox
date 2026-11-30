@@ -12,6 +12,9 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Gowun+Dodum&family=Jua&family=Nanum+Pen+Script&display=swap">
 <style>
 /* ===== 색상 변수 (밝은/어두운 화면) ===== */
 :root{
@@ -50,7 +53,7 @@ header small{color:var(--sub);font-size:14px}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;
   border:0;background:rgba(0,0,0,.45);color:#fff;font-size:20px}
 .nav.prev{left:8px}.nav.next{right:8px}
-.nav:disabled{opacity:0}
+.nav:disabled{opacity:0;pointer-events:none}
 
 /* ===== 카드 목록 ===== */
 .strip{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 4px;scrollbar-width:none}
@@ -65,39 +68,75 @@ header small{color:var(--sub);font-size:14px}
 /* ===== 편집 패널 ===== */
 .panel{background:var(--surface);margin:12px 14px;border-radius:14px;padding:16px;border:1px solid var(--line)}
 .panel h2{margin:0 0 12px;font-size:16px;font-weight:700}
-.row{margin-bottom:16px}
+.row{margin-bottom:18px}
 .row:last-child{margin-bottom:0}
-.row > label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.row > label,.lab{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;margin-bottom:6px}
+.lab output{font-weight:500;color:var(--sub);font-size:13px}
 .hint{font-size:12.5px;color:var(--sub);margin-top:5px;line-height:1.5}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .seg button,.btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px 6px;font-size:14px;font-weight:600}
 .seg button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg.fonts{grid-template-columns:repeat(5,1fr)}
+.seg.fonts button{font-weight:400;font-size:15px;padding:11px 2px}
 .btns{display:flex;gap:6px;flex-wrap:wrap}
 .btns .btn{flex:1 1 auto}
 .btn.danger{color:#E5484D}
-.btn.primary{background:var(--soft);color:var(--accent);border-color:transparent}
 textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:11px 12px;font-size:16px;line-height:1.5;resize:vertical}
 textarea#title{min-height:72px}
-textarea#body{min-height:150px}
+textarea#body{min-height:170px}
 input[type=range]{width:100%;accent-color:var(--accent)}
-.swatches{display:flex;gap:10px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
 .sw{width:38px;height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.15)}
 .sw.on{outline:3px solid var(--accent);outline-offset:2px}
+.sw.auto{width:auto;border-radius:19px;padding:0 12px;font-size:13px;font-weight:600;background:var(--bg);border-color:var(--line)}
 .check{display:flex;align-items:center;gap:8px;font-size:14px}
 .check input{width:20px;height:20px;accent-color:var(--accent)}
 .hidden{display:none !important}
+
+/* 사진 여러 장 */
+.photos{display:flex;gap:8px;flex-wrap:wrap}
+.ph{position:relative;width:68px;height:68px}
+.ph-img{width:100%;height:100%;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:none;display:block}
+.ph.first .ph-img{border:3px solid var(--accent)}
+.ph-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .rm{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#2A2A30;color:#fff;font-size:12px;line-height:24px;padding:0}
+.ph-add{width:68px;height:68px;border:2px dashed var(--line);border-radius:10px;background:var(--bg);color:var(--sub);font-size:12px;line-height:1.2}
+.ph-add strong{display:block;font-size:22px;color:var(--accent)}
+
+/* 글자 꾸미기 */
+.inks{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.ink{width:34px;height:34px;border-radius:50%;border:2px solid rgba(0,0,0,.12);padding:0}
+.inks .btn{padding:8px 12px}
 
 .warn{margin-top:8px;padding:10px 12px;border-radius:10px;background:#FFF1E6;color:#8A4B1F;font-size:13.5px;line-height:1.5}
 @media (prefers-color-scheme:dark){.warn{background:#3A2A1E;color:#F3C9A6}}
 
 /* ===== 하단 고정 버튼 ===== */
-.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;
-  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
   background:var(--surface);border-top:1px solid var(--line);z-index:10}
-.bar button{flex:1;border:0;border-radius:12px;padding:15px 8px;font-size:16px;font-weight:700}
+.bar button{border:0;border-radius:12px;padding:15px 2px;font-size:14.5px;font-weight:700;white-space:nowrap}
 .bar .save{background:var(--bg);border:1px solid var(--line)}
-.bar .insta{flex:1.4;background:linear-gradient(90deg,#D9A38B,#C48A9E);color:#fff}
+.bar .insta{background:linear-gradient(90deg,#D9A38B,#C48A9E);color:#fff}
+.bar .book{background:var(--accent);color:var(--accent-ink)}
 .bar button:disabled{opacity:.6}
+
+/* ===== 카드북 공유 창 ===== */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet-box{background:var(--surface);width:100%;max-width:520px;border-radius:20px 20px 0 0;
+  padding:20px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:94vh;overflow:auto}
+.sheet-box h2{margin:0 0 6px;font-size:18px}
+.sheet-box p{margin:0;font-size:14px;line-height:1.55;color:var(--sub)}
+#bookPrev{display:block;width:62%;max-width:270px;margin:14px auto;border-radius:12px}
+.big{width:100%;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:700;background:var(--accent);color:var(--accent-ink);margin-top:8px}
+.big.insta{background:linear-gradient(90deg,#D9A38B,#C48A9E);color:#fff}
+.big.plain{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.big:disabled{opacity:.6}
+.linkbox{display:flex;gap:6px;margin-top:4px}
+.linkbox input{flex:1;font-size:13px;padding:10px}
+.linkbox button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 14px;font-weight:600;font-size:14px}
+.status{text-align:center;font-size:14px;color:var(--sub);margin-top:10px;min-height:20px}
+.steps{margin:12px 0 0;padding:12px 14px 12px 30px;background:var(--bg);border-radius:12px;font-size:13.5px;line-height:1.7;color:var(--ink)}
 
 /* ===== 설치 안내 ===== */
 .install{display:flex;align-items:center;gap:10px;margin:0 14px 12px;padding:12px 14px;border-radius:14px;background:var(--soft);color:var(--ink)}
@@ -109,7 +148,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 /* ===== 알림 ===== */
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
   background:rgba(20,20,24,.92);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;
-  max-width:88vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+  max-width:88vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 .toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -144,7 +183,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <h2 id="editTitle">1번 카드 꾸미기</h2>
 
   <div class="row">
-    <label>카드 모양</label>
+    <div class="lab">카드 모양</div>
     <div class="seg" id="types">
       <button data-type="photo">사진 + 글</button>
       <button data-type="cover">표지</button>
@@ -153,36 +192,46 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   </div>
 
   <div class="row" id="photoRow">
-    <label>사진</label>
-    <div class="btns">
-      <button class="btn primary" id="pick">갤러리에서 사진 고르기</button>
-      <button class="btn danger hidden" id="unpick">사진 빼기</button>
-    </div>
-    <input type="file" id="file" accept="image/*" hidden>
+    <div class="lab">사진 <output id="photoCount">0/4장</output></div>
+    <div class="photos" id="photoList"></div>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+    <div class="hint">한 번에 여러 장 골라도 돼요 (최대 4장). 테두리가 굵은 사진이 큰 자리에 들어가요.<br>다른 사진을 누르면 그 사진이 맨 앞으로 와요.</div>
     <div id="posWrap" class="hidden" style="margin-top:12px">
-      <label for="pos" style="font-size:13px;font-weight:600">사진 보이는 위치 (위 ↔ 아래)</label>
-      <input type="range" id="pos" min="0" max="100" value="50">
+      <div class="lab"><span>사진 보이는 위치 (위 ↔ 아래)</span></div>
+      <input type="range" id="pos" min="0" max="100" value="50" aria-label="사진 보이는 위치">
     </div>
   </div>
 
   <div class="row">
     <label for="title">노란 제목</label>
     <textarea id="title" placeholder="예) 어느새 35만 팔로워가 되었다"></textarea>
+    <div class="lab" style="margin-top:12px"><span>제목 글자 크기</span><output id="tsizeVal">100%</output></div>
+    <input type="range" id="tsize" min="60" max="140" step="5" value="100" aria-label="제목 글자 크기">
     <div class="hint">엔터를 누르면 제목이 두 줄이 돼요.</div>
   </div>
 
   <div class="row">
     <label for="body">본문</label>
     <textarea id="body" placeholder="하고 싶은 이야기를 써 주세요"></textarea>
-    <div class="btns" style="margin-top:6px">
-      <button class="btn" id="boldBtn"><b>굵게</b> 만들기</button>
+    <div class="inks" id="inks">
+      <button class="btn" id="boldBtn"><b>굵게</b></button>
     </div>
+    <div class="hint">꾸밀 글자를 손가락으로 길게 눌러 선택한 뒤, [굵게]나 색 동그라미를 누르세요.<br>굵게는 **별표**, 색은 [빨강]이런 표시[/]가 앞뒤에 붙어요. [꾸밈 지우기]로 되돌릴 수 있어요.</div>
     <div class="warn hidden" id="fitWarn">⚠️ 글이 너무 길어서 카드에 다 안 들어가요. 글을 조금 줄이거나 다음 카드로 나눠 주세요.</div>
-    <div class="hint">굵게 할 문장을 손가락으로 길게 눌러 선택한 뒤 [굵게 만들기]를 누르세요.<br>문장 앞뒤에 **별표 두 개**가 붙으면 성공이에요.</div>
   </div>
 
   <div class="row">
-    <label>이 카드 정리</label>
+    <div class="lab">본문 글씨체</div>
+    <div class="seg fonts" id="fonts"></div>
+  </div>
+
+  <div class="row">
+    <div class="lab">본문 글자색 (전체)</div>
+    <div class="swatches" id="colors"></div>
+  </div>
+
+  <div class="row">
+    <div class="lab">이 카드 정리</div>
     <div class="btns">
       <button class="btn" id="left">◀ 앞으로</button>
       <button class="btn" id="right">뒤로 ▶</button>
@@ -196,7 +245,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <section class="panel">
   <h2>모든 카드에 적용</h2>
   <div class="row">
-    <label>제목 강조색</label>
+    <div class="lab">제목 강조색</div>
     <div class="swatches" id="swatches"></div>
   </div>
   <div class="row">
@@ -213,11 +262,43 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
 <!-- 하단 버튼 -->
 <div class="bar">
-  <button class="save" id="saveBtn">갤러리에 저장</button>
-  <button class="insta" id="shareBtn">인스타에 올리기</button>
+  <button class="save" id="saveBtn">갤러리 저장</button>
+  <button class="insta" id="shareBtn">인스타 올리기</button>
+  <button class="book" id="bookBtn">카드북 공유</button>
 </div>
 
-<div class="toast" id="toast"></div>
+<!-- 카드북 공유 창 -->
+<div class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-box">
+    <h2 id="sheetTitle">카드북으로 공유</h2>
+    <p>만든 카드를 한 권의 책으로 묶어 링크로 보내요. 받는 사람은 책 표지를 눌러 한 장씩 넘겨봐요.</p>
+    <canvas id="bookPrev" width="1080" height="1350" aria-label="카드북 표지 미리보기"></canvas>
+
+    <div id="step1">
+      <button class="big" id="makeBook">카드북 만들기</button>
+    </div>
+
+    <div id="step2" class="hidden">
+      <div class="linkbox">
+        <input type="text" id="bookLink" readonly aria-label="카드북 링크">
+        <button id="copyLink">복사</button>
+      </div>
+      <button class="big" id="sendLink">카톡 등으로 링크 보내기</button>
+      <button class="big insta" id="coverInsta">인스타 스토리용 표지 올리기</button>
+      <ol class="steps">
+        <li>[인스타 스토리용 표지 올리기]를 누르면 링크가 자동 복사되고 인스타가 열려요</li>
+        <li>스토리 화면 위쪽 <b>스티커 버튼</b>(네모 웃는 얼굴) → <b>링크</b></li>
+        <li>링크 칸을 길게 눌러 <b>붙여넣기</b> → 완료</li>
+      </ol>
+      <p style="margin-top:10px;font-size:12.5px">카드를 고치면 [카드북 만들기]를 다시 눌러야 링크에 반영돼요.</p>
+    </div>
+
+    <div class="status" id="bookStatus" role="status"></div>
+    <button class="big plain" id="sheetClose">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 /* =========================================
@@ -226,27 +307,93 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 const KEY = '카드박스-작업';
 const W = 1080, H = 1350;              // 인스타 세로형(4:5) 크기
 const FONT = "Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+const DB_URL = 'https://roompacker-48249-default-rtdb.asia-southeast1.firebasedatabase.app';
 const COLORS = ['#FFD84D','#FFB3C7','#A8F0D1','#A9D6FF','#FFFFFF'];
+const MAX_PHOTOS = 4;
+
+// 본문 글씨체 (k = 글씨 크기 보정)
+const FONTS = {
+  basic: { name:'기본',   fam: FONT, k:1,   wN:500, wB:800 },
+  serif: { name:'명조',   fam: "'Noto Serif KR',serif", k:1, wN:400, wB:700 },
+  round: { name:'둥근',   fam: "'Gowun Dodum',sans-serif", k:1, wN:400, wB:700 },
+  cute:  { name:'귀염',   fam: "'Jua',sans-serif", k:1, wN:400, wB:700 },
+  pen:   { name:'손글씨', fam: "'Nanum Pen Script',cursive", k:1.35, wN:400, wB:700 }
+};
+const FONT_ORDER = ['basic','serif','round','cute','pen'];
+
+// 본문 전체 글자색 (null = 카드 모양에 맞는 기본색)
+const BODY_COLORS = [null,'#111111','#5A5A64','#24346B','#6B4A2B','#C8352E','#2F5FD0','#2E7D4F','#FFFFFF'];
+
+// 선택한 글자만 색칠하는 색
+const INK = { 빨강:'#E03E36', 파랑:'#2F6FE0', 초록:'#2E8B57', 주황:'#E8862A', 보라:'#8E44AD', 분홍:'#E0528A' };
+const INK_NAMES = Object.keys(INK);
+const TAG_SPLIT = new RegExp('(\\*\\*|\\[(?:' + INK_NAMES.join('|') + ')\\]|\\[\\/\\])');
+const TAG_ALL = new RegExp('\\*\\*|\\[(?:' + INK_NAMES.join('|') + ')\\]|\\[\\/\\]', 'g');
+
 const $ = id => document.getElementById(id);
 
-let state = null;     // 전체 작업 내용
-let cur = 0;          // 지금 보고 있는 카드 번호
-const imgCache = {};  // 불러온 사진 보관
+let state = null;        // 전체 작업 내용
+let cur = 0;             // 지금 보고 있는 카드 번호
+const photoMap = {};     // 사진 id → 사진 데이터
+const imgCache = {};     // 사진 id → 그림
+let noIDB = false;       // 사진 저장소를 못 쓰는 경우
 
-function newId(){ return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function newId(p){ return (p || 'c') + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function stripTags(s){ return (s || '').replace(TAG_ALL, ''); }
+
+function fixCard(c){
+  if(!Array.isArray(c.photos)) c.photos = [];
+  if(typeof c.tScale !== 'number') c.tScale = 1;
+  if(!FONTS[c.font]) c.font = 'basic';
+  if(c.color === undefined) c.color = null;
+  if(typeof c.pos !== 'number') c.pos = 50;
+  if(!['photo','cover','text'].includes(c.type)) c.type = 'photo';
+  return c;
+}
 
 function defaultState(){
   return {
     hl: '#FFD84D', handle: '@roommade_official', showPage: true,
     cards: [
-      { id:newId(), type:'cover', img:null, pos:50,
-        title:'카드박스로 만든\n첫 카드뉴스', body:'사진 고르고, 글 쓰고, 바로 올리기' },
-      { id:newId(), type:'photo', img:null, pos:50,
+      fixCard({ id:newId(), type:'cover',
+        title:'카드박스로 만든\n첫 카드뉴스', body:'사진 고르고, 글 쓰고, 바로 올리기' }),
+      fixCard({ id:newId(), type:'photo',
         title:'이렇게 쓰면 돼요',
-        body:'사진 한 장과 글 몇 줄이면 충분해요.\n**굵게 하고 싶은 문장은 별표 두 개로 감싸요.**\n\n다 만들면 아래 버튼으로 인스타에 바로 올릴 수 있어요.' }
+        body:'사진은 한 카드에 **4장까지** 넣을 수 있어요.\n[빨강]색깔 글씨[/]와 **굵은 글씨**도 섞어 쓸 수 있어요.\n\n다 만들면 [카드북 공유]로 책처럼 보내보세요.' })
     ]
   };
 }
+
+/* =========================================
+   사진 저장소 (휴대폰 안 IndexedDB)
+========================================= */
+let dbPromise = null;
+function idb(){
+  if(!dbPromise){
+    dbPromise = new Promise((resolve, reject) => {
+      try{
+        const r = indexedDB.open('카드박스-사진', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('p');
+        r.onsuccess = () => resolve(r.result);
+        r.onerror = () => reject(r.error);
+      }catch(e){ reject(e); }
+    });
+  }
+  return dbPromise;
+}
+async function idbDo(mode, fn){
+  const d = await idb();
+  return new Promise((resolve, reject) => {
+    const tx = d.transaction('p', mode);
+    const req = fn(tx.objectStore('p'));
+    tx.oncomplete = () => resolve(req ? req.result : undefined);
+    tx.onerror = () => reject(tx.error);
+  });
+}
+const idbGet = k => idbDo('readonly', s => s.get(k));
+const idbSet = (k, v) => idbDo('readwrite', s => s.put(v, k));
+const idbDel = k => idbDo('readwrite', s => s.delete(k));
+const idbClear = () => idbDo('readwrite', s => s.clear());
 
 /* =========================================
    저장 / 불러오기
@@ -262,52 +409,92 @@ function load(){
   return defaultState();
 }
 
+// 예전 버전(카드당 사진 1장, 글자 안에 저장)을 새 방식으로 옮기기
+async function initPhotos(){
+  const inline = state.photoData || {};
+  delete state.photoData;
+  Object.assign(photoMap, inline);
+
+  for(const c of state.cards){
+    fixCard(c);
+    if(c.img){
+      const pid = newId('p');
+      photoMap[pid] = c.img;
+      c.photos.unshift(pid);
+      delete c.img;
+    }
+  }
+  // 사진 저장소에서 꺼내오기
+  const all = [...new Set(state.cards.flatMap(c => c.photos))];
+  for(const pid of all){
+    if(photoMap[pid]) continue;
+    try{ const v = await idbGet(pid); if(v) photoMap[pid] = v; }
+    catch(e){ noIDB = true; break; }
+  }
+  // 저장소로 옮기기
+  if(!noIDB){
+    for(const pid of all){
+      if(!photoMap[pid]) continue;
+      try{ const has = await idbGet(pid); if(!has) await idbSet(pid, photoMap[pid]); }
+      catch(e){ noIDB = true; break; }
+    }
+    state.cards.forEach(c => { c.photos = c.photos.filter(p => photoMap[p]); });
+  }
+  saveNow();
+}
+
+function usedPhotos(){
+  const out = {};
+  state.cards.forEach(c => c.photos.forEach(p => { if(photoMap[p]) out[p] = photoMap[p]; }));
+  return out;
+}
+
 let saveTimer = null, warnedFull = false;
-function save(){
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
+function save(){ clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 400); }
+function saveNow(){
+  try{
+    const data = noIDB ? {...state, photoData: usedPhotos()} : state;
+    localStorage.setItem(KEY, JSON.stringify(data));
+  }catch(e){
     try{
       localStorage.setItem(KEY, JSON.stringify(state));
-    }catch(e){
-      // 사진이 너무 많으면 저장공간이 부족할 수 있음 → 글만 저장
-      try{
-        const lite = {...state, cards: state.cards.map(c => ({...c, img:null}))};
-        localStorage.setItem(KEY, JSON.stringify(lite));
-        if(!warnedFull){ toast('저장공간이 꽉 차서 사진은 빼고 글만 자동저장했어요'); warnedFull = true; }
-      }catch(e2){ console.warn('저장 실패', e2); }
-    }
-  }, 400);
+      if(!warnedFull){ toast('저장공간이 꽉 차서 사진은 빼고 글만 자동저장했어요'); warnedFull = true; }
+    }catch(e2){ console.warn('저장 실패', e2); }
+  }
 }
 
 /* =========================================
-   사진 불러오기 도우미
+   사진 다루기
 ========================================= */
-function getImg(card){
-  if(!card.img) return null;
-  const c = imgCache[card.id];
-  if(c && c.src === card.img) return c.complete && c.naturalWidth ? c : null;
-  const im = new Image();
-  im.onload = () => scheduleAll();
-  im.src = card.img;
-  imgCache[card.id] = im;
-  return null;
+function getImg(pid){
+  const src = photoMap[pid];
+  if(!src) return null;
+  let im = imgCache[pid];
+  if(!im){
+    im = new Image();
+    im.addEventListener('load', () => scheduleAll());
+    im.src = src;
+    imgCache[pid] = im;
+  }
+  return im.complete && im.naturalWidth ? im : null;
 }
 function waitImages(){
-  const ps = state.cards.filter(c => c.img).map(c => new Promise(res => {
-    getImg(c);
-    const im = imgCache[c.id];
-    if(im.complete) res(); else { im.addEventListener('load', res); im.addEventListener('error', res); }
-  }));
-  return Promise.all(ps);
+  const pids = [...new Set(state.cards.flatMap(c => c.photos))];
+  return Promise.all(pids.map(pid => new Promise(res => {
+    getImg(pid);
+    const im = imgCache[pid];
+    if(!im || im.complete) res();
+    else { im.addEventListener('load', res); im.addEventListener('error', res); }
+  })));
 }
 
-// 갤러리 사진을 적당한 크기로 줄이기 (저장공간 절약)
+// 갤러리 사진을 적당한 크기로 줄이기
 function shrinkPhoto(file){
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.addEventListener('load', () => {
       const im = new Image();
-      im.onload = () => {
+      im.addEventListener('load', () => {
         try{
           const max = 1440;
           const r = Math.min(1, max / Math.max(im.width, im.height));
@@ -316,30 +503,92 @@ function shrinkPhoto(file){
           cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
           resolve(cv.toDataURL('image/jpeg', 0.85));
         }catch(e){ reject(e); }
-      };
-      im.onerror = reject;
+      });
+      im.addEventListener('error', reject);
       im.src = reader.result;
-    };
-    reader.onerror = reject;
+    });
+    reader.addEventListener('error', reject);
     reader.readAsDataURL(file);
   });
 }
 
+async function addPhotos(files){
+  const c = state.cards[cur];
+  const room = MAX_PHOTOS - c.photos.length;
+  if(room <= 0){ toast('사진은 한 카드에 4장까지예요'); return; }
+  const list = [...files].slice(0, room);
+  toast('사진을 넣는 중…');
+  let bad = 0;
+  for(const f of list){
+    try{
+      const data = await shrinkPhoto(f);
+      const pid = newId('p');
+      photoMap[pid] = data;
+      if(!noIDB){ try{ await idbSet(pid, data); }catch(e){ noIDB = true; } }
+      c.photos.push(pid);
+    }catch(e){ bad++; console.warn(e); }
+  }
+  save(); scheduleAll();
+  if(files.length > room) toast(`최대 4장이라 ${room}장만 넣었어요`);
+  else if(bad) toast('열 수 없는 사진이 있어서 뺐어요');
+  else toast(`사진 ${list.length}장을 넣었어요`);
+}
+
+// 아무 카드도 안 쓰는 사진은 지우기
+function dropIfUnused(pid){
+  if(state.cards.some(c => c.photos.includes(pid))) return;
+  delete photoMap[pid]; delete imgCache[pid];
+  if(!noIDB) idbDel(pid).catch(() => {});
+}
+
+function removePhoto(k){
+  const c = state.cards[cur];
+  const pid = c.photos.splice(k, 1)[0];
+  if(pid) dropIfUnused(pid);
+  save(); scheduleAll();
+}
+
 /* =========================================
-   글자 줄바꿈 계산 (**굵게** 지원)
+   글씨체 불러오기 (구글 글씨는 쓰는 글자만 내려받음)
 ========================================= */
-function layoutRich(ctx, text, maxW, size, wN, wB){
+const fontJobs = {};
+function ensureFont(fam, text){
+  if(fam === FONT) return Promise.resolve();
+  const key = fam + '|' + text;
+  if(fontJobs[key]) return fontJobs[key];
+  const sample = text || '가나다';
+  fontJobs[key] = Promise.all([
+    document.fonts.load(`400 40px ${fam}`, sample),
+    document.fonts.load(`700 40px ${fam}`, sample)
+  ]).catch(() => {}).then(() => { scheduleAll(); });
+  return fontJobs[key];
+}
+function allFonts(){
+  return Promise.all(state.cards.map(c => ensureFont(FONTS[c.font].fam, stripTags(c.body))));
+}
+
+/* =========================================
+   글자 줄바꿈 계산 (**굵게**, [색]글자[/] 지원)
+========================================= */
+function layoutRich(ctx, text, maxW, size, wN, wB, fam){
+  fam = fam || FONT;
   const lines = [];
-  const fontOf = b => `${b ? wB : wN} ${size}px ${FONT}`;
+  const fontOf = b => `${b ? wB : wN} ${size}px ${fam}`;
   const trimEnd = line => { while(line.length && /^\s+$/.test(line[line.length-1].t)) line.pop(); };
+  let bold = false, color = null;   // 줄이 바뀌어도 꾸밈이 이어짐
 
   (text || '').split('\n').forEach(p => {
-    if(p.trim() === ''){ lines.push({blank:true, tokens:[]}); return; }
     const tokens = [];
-    p.split('**').forEach((run, i) => {
-      const b = i % 2 === 1;
-      run.split(/(\s+)/).forEach(t => { if(t) tokens.push({t, b}); });
+    p.split(TAG_SPLIT).forEach(part => {
+      if(!part) return;
+      if(part === '**'){ bold = !bold; return; }
+      if(part === '[/]'){ color = null; return; }
+      const m = part.match(/^\[(.+)\]$/);
+      if(m && INK[m[1]]){ color = INK[m[1]]; return; }
+      part.split(/(\s+)/).forEach(t => { if(t) tokens.push({t, b:bold, c:color}); });
     });
+    if(!tokens.some(t => t.t.trim())){ lines.push({blank:true, tokens:[]}); return; }
+
     let line = [], lw = 0;
     tokens.forEach(tk => {
       ctx.font = fontOf(tk.b);
@@ -350,7 +599,7 @@ function layoutRich(ctx, text, maxW, size, wN, wB){
         for(const ch of tk.t){
           const cw = ctx.measureText(ch).width;
           if(lw + cw > maxW && line.length){ lines.push({tokens:line}); line = []; lw = 0; }
-          line.push({t:ch, b:tk.b, w:cw}); lw += cw;
+          line.push({t:ch, b:tk.b, c:tk.c, w:cw}); lw += cw;
         }
       }else{ line.push({...tk, w}); lw += w; }
     });
@@ -364,14 +613,16 @@ function linesHeight(lines, size, lh){
   return lines.reduce((s, l) => s + (l.blank ? size * lh * 0.6 : size * lh), 0);
 }
 
-function drawLines(ctx, lines, x, y, size, lh, color, wN, wB, maxY){
-  ctx.fillStyle = color; ctx.textBaseline = 'top';
+function drawLines(ctx, lines, x, y, size, lh, color, wN, wB, maxY, fam){
+  fam = fam || FONT;
+  ctx.textBaseline = 'top';
   for(const l of lines){
     if(maxY && y + size > maxY) break;
     if(l.blank){ y += size * lh * 0.6; continue; }
     let cx = x;
     for(const t of l.tokens){
-      ctx.font = `${t.b ? wB : wN} ${size}px ${FONT}`;
+      ctx.font = `${t.b ? wB : wN} ${size}px ${fam}`;
+      ctx.fillStyle = t.c || color;
       ctx.fillText(t.t, cx, y + (size * (lh - 1)) / 2);
       cx += t.w;
     }
@@ -381,10 +632,10 @@ function drawLines(ctx, lines, x, y, size, lh, color, wN, wB, maxY){
 }
 
 /* =========================================
-   노란 형광펜 제목 그리기
+   형광펜 제목 그리기
 ========================================= */
 function titleLayout(ctx, text, size, maxW){
-  return layoutRich(ctx, (text || '').replace(/\*\*/g, ''), maxW, size, 800, 800).filter(l => !l.blank);
+  return layoutRich(ctx, stripTags(text), maxW, size, 800, 800, FONT).filter(l => !l.blank);
 }
 function titleHeight(lines, size){ return lines.length ? lines.length * size * 1.32 + (lines.length - 1) * 10 : 0; }
 function drawTitle(ctx, lines, x, y, size){
@@ -401,23 +652,45 @@ function drawTitle(ctx, lines, x, y, size){
 }
 
 /* =========================================
-   사진 꽉 채우기
+   사진 여러 장 배치
 ========================================= */
-function drawPhoto(ctx, card, x, y, w, h){
-  const img = getImg(card);
+function photoRects(n, x, y, w, h){
+  const g = 8;
+  if(n <= 1) return [[x, y, w, h]];
+  if(n === 2){ const hw = (w - g) / 2; return [[x, y, hw, h], [x + hw + g, y, hw, h]]; }
+  if(n === 3){
+    const bw = Math.round((w - g) * 0.6), sw = w - g - bw, sh = (h - g) / 2;
+    return [[x, y, bw, h], [x + bw + g, y, sw, sh], [x + bw + g, y + sh + g, sw, sh]];
+  }
+  const hw = (w - g) / 2, hh = (h - g) / 2;
+  return [[x, y, hw, hh], [x + hw + g, y, hw, hh], [x, y + hh + g, hw, hh], [x + hw + g, y + hh + g, hw, hh]];
+}
+
+function drawOnePhoto(ctx, pid, pos, x, y, w, h){
+  const img = getImg(pid);
   if(!img){
     ctx.fillStyle = '#E6E6EC'; ctx.fillRect(x, y, w, h);
-    ctx.fillStyle = '#9A9AA5'; ctx.font = `600 40px ${FONT}`;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(card.img ? '사진 불러오는 중…' : '사진을 골라주세요', x + w/2, y + h/2);
-    ctx.textAlign = 'left';
     return;
   }
   const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
   const sw = w / s, sh = h / s;
   const sx = (img.naturalWidth - sw) / 2;
-  const sy = (img.naturalHeight - sh) * (card.pos ?? 50) / 100;
+  const sy = (img.naturalHeight - sh) * pos / 100;
   ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+}
+
+function drawPhotos(ctx, card, x, y, w, h){
+  const ids = card.photos.slice(0, MAX_PHOTOS);
+  if(!ids.length){
+    ctx.fillStyle = '#E6E6EC'; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = '#9A9AA5'; ctx.font = `600 40px ${FONT}`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('사진을 골라주세요', x + w/2, y + h/2);
+    ctx.textAlign = 'left';
+    return;
+  }
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x, y, w, h);
+  photoRects(ids.length, x, y, w, h).forEach((r, k) => drawOnePhoto(ctx, ids[k], card.pos, ...r));
 }
 
 function roundRect(ctx, x, y, w, h, r){
@@ -445,32 +718,36 @@ function drawHandle(ctx, color){
 
 /* =========================================
    카드 한 장 그리기 (미리보기·저장 공통)
+   돌려주는 값: 글이 다 들어갔으면 true
 ========================================= */
 function drawCard(ctx, i){
   const c = state.cards[i];
+  const F = FONTS[c.font] || FONTS.basic;
+  const fam = F.fam, sc = c.tScale || 1;
+  ensureFont(fam, stripTags(c.body));
   ctx.clearRect(0, 0, W, H);
   ctx.textAlign = 'left';
   const PAD = 88, MAXW = W - PAD * 2;
 
   if(c.type === 'cover'){
     // 표지: 사진 전체 + 아래쪽 어둡게 + 큰 제목
-    drawPhoto(ctx, c, 0, 0, W, H);
+    drawPhotos(ctx, c, 0, 0, W, H);
     const g = ctx.createLinearGradient(0, H * 0.35, 0, H);
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.78)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    // 글이 길면 글씨를 자동으로 줄여서 모두 들어가게
+    const col = c.color || '#FFFFFF';
     let ts, bs, tl, bl, th, bh, y, fit = false;
     for(const [t, b] of [[88,42],[88,38],[80,36],[76,34],[72,32],[68,30],[64,28],[60,26]]){
-      ts = t; bs = b;
+      ts = Math.round(t * sc); bs = Math.round(b * F.k);
       tl = titleLayout(ctx, c.title, ts, MAXW - 28);
-      bl = layoutRich(ctx, c.body, MAXW, bs, 500, 800);
+      bl = layoutRich(ctx, c.body, MAXW, bs, F.wN, F.wB, fam);
       th = titleHeight(tl, ts); bh = c.body ? linesHeight(bl, bs, 1.55) : 0;
       y = H - 130 - bh - (bh ? 44 : 0) - th;
       if(y >= 150){ fit = true; break; }
     }
     y = Math.max(y, 150);
     y = drawTitle(ctx, tl, PAD, y, ts);
-    if(bh) drawLines(ctx, bl, PAD, y + 34, bs, 1.55, '#FFFFFF', 500, 800, H - 100);
+    if(bh) drawLines(ctx, bl, PAD, y + 34, bs, 1.55, col, F.wN, F.wB, H - 100, fam);
     drawPageBadge(ctx, i);
     drawHandle(ctx, 'rgba(255,255,255,.75)');
     return fit;
@@ -479,43 +756,44 @@ function drawCard(ctx, i){
   if(c.type === 'text'){
     // 글만: 밝은 종이 배경
     ctx.fillStyle = '#FBFAF6'; ctx.fillRect(0, 0, W, H);
-    const ts = 72;
+    const col = c.color || '#2A2A2E';
+    const ts = Math.round(72 * sc);
     const tl = titleLayout(ctx, c.title, ts, MAXW - 28);
     let bs, bl, fit = false, top = 170;
     for(const b of [44,42,40,38,36,34,32,30,28,26]){
-      bs = b;
+      bs = Math.round(b * F.k);
       top = b <= 34 ? 120 : 170;
-      bl = layoutRich(ctx, c.body, MAXW, bs, 500, 800);
+      bl = layoutRich(ctx, c.body, MAXW, bs, F.wN, F.wB, fam);
       const endT = top + tl.length * (ts * 1.32 + 10);
       if(endT + (tl.length ? 60 : 0) + linesHeight(bl, bs, 1.65) <= H - 120){ fit = true; break; }
     }
-    let y = drawTitle(ctx, tl, PAD, top, ts);
-    drawLines(ctx, bl, PAD, y + (tl.length ? 60 : 0), bs, 1.65, '#2A2A2E', 500, 800, H - 120);
+    const y = drawTitle(ctx, tl, PAD, top, ts);
+    drawLines(ctx, bl, PAD, y + (tl.length ? 60 : 0), bs, 1.65, col, F.wN, F.wB, H - 120, fam);
     drawPageBadge(ctx, i);
     drawHandle(ctx, '#9A9AA5');
     return fit;
   }
 
-  // 기본: 위 사진 + 노란 제목 + 아래 본문 (올려주신 화면 스타일)
-  // 글이 길면 ① 사진을 조금 줄이고 ② 그래도 길면 글씨를 줄여서 모두 들어가게
-  const ts = 64;
+  // 사진 + 글: 글이 길면 ① 사진을 조금 줄이고 ② 그래도 길면 글씨를 줄여 모두 들어가게
+  const col = c.color || '#2A2A2E';
+  const ts = Math.round(64 * sc);
   const tl = titleLayout(ctx, c.title, ts, MAXW - 28);
   const th = titleHeight(tl, ts);
   const plans = [[760,40],[700,40],[640,40],[580,40]];
   [38,36,34,32,30,28,26].forEach(b => [580,520,460].forEach(ph => plans.push([ph,b])));
   let PH, bs, bl, fit = false;
   for(const [ph, b] of plans){
-    PH = ph; bs = b;
-    bl = layoutRich(ctx, c.body, MAXW, bs, 500, 800);
+    PH = ph; bs = Math.round(b * F.k);
+    bl = layoutRich(ctx, c.body, MAXW, bs, F.wN, F.wB, fam);
     const ty = tl.length ? PH - th + ts * 0.66 : PH + 40;
     const endT = ty + tl.length * (ts * 1.32 + 10);
     if(endT + 46 + linesHeight(bl, bs, 1.62) <= H - 110){ fit = true; break; }
   }
   ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
-  drawPhoto(ctx, c, 0, 0, W, PH);
+  drawPhotos(ctx, c, 0, 0, W, PH);
   let y = tl.length ? PH - th + ts * 0.66 : PH + 40;
   y = drawTitle(ctx, tl, PAD, y, ts);
-  drawLines(ctx, bl, PAD, y + 46, bs, 1.62, '#2A2A2E', 500, 800, H - 110);
+  drawLines(ctx, bl, PAD, y + 46, bs, 1.62, col, F.wN, F.wB, H - 110, fam);
   drawPageBadge(ctx, i);
   drawHandle(ctx, '#A0A0AA');
   return fit;
@@ -557,6 +835,8 @@ function buildStrip(){
   thumbs.forEach((_, i) => refreshThumb(i));
 }
 
+function showFit(fit){ $('fitWarn').classList.toggle('hidden', fit !== false); }
+
 let rafMain = false, rafAll = false;
 function scheduleMain(){
   if(rafMain) return; rafMain = true;
@@ -570,7 +850,44 @@ function scheduleAll(){
   });
 }
 
-function showFit(fit){ $('fitWarn').classList.toggle('hidden', fit !== false); }
+// 사진 목록 (바뀔 때만 다시 만들기)
+let photoSig = '';
+function renderPhotoList(){
+  const c = state.cards[cur];
+  const sig = cur + ':' + c.photos.join(',');
+  $('photoCount').textContent = `${c.photos.length}/${MAX_PHOTOS}장`;
+  if(sig === photoSig) return;
+  photoSig = sig;
+  const box = $('photoList');
+  box.innerHTML = '';
+  c.photos.forEach((pid, k) => {
+    const d = document.createElement('div');
+    d.className = 'ph' + (k === 0 ? ' first' : '');
+    const b = document.createElement('button');
+    b.className = 'ph-img';
+    b.setAttribute('aria-label', k === 0 ? '큰 자리 사진' : `${k + 1}번째 사진, 누르면 맨 앞으로`);
+    const im = document.createElement('img'); im.src = photoMap[pid] || ''; im.alt = '';
+    b.append(im);
+    b.addEventListener('click', () => {
+      if(k === 0) return;
+      c.photos.splice(k, 1); c.photos.unshift(pid);
+      save(); scheduleAll(); toast('맨 앞(큰 자리)으로 옮겼어요');
+    });
+    const x = document.createElement('button');
+    x.className = 'rm'; x.textContent = '✕';
+    x.setAttribute('aria-label', `${k + 1}번째 사진 빼기`);
+    x.addEventListener('click', () => removePhoto(k));
+    d.append(b, x);
+    box.append(d);
+  });
+  if(c.photos.length < MAX_PHOTOS){
+    const a = document.createElement('button');
+    a.className = 'ph-add';
+    a.innerHTML = '<strong>+</strong>사진 추가';
+    a.addEventListener('click', () => $('file').click());
+    box.append(a);
+  }
+}
 
 function syncEditor(){
   const c = state.cards[cur];
@@ -578,17 +895,20 @@ function syncEditor(){
   $('editTitle').textContent = `${cur + 1}번 카드 꾸미기`;
   document.querySelectorAll('#types button').forEach(b => b.classList.toggle('on', b.dataset.type === c.type));
   $('photoRow').classList.toggle('hidden', c.type === 'text');
-  $('unpick').classList.toggle('hidden', !c.img);
-  $('posWrap').classList.toggle('hidden', !c.img);
-  $('pick').textContent = c.img ? '다른 사진으로 바꾸기' : '갤러리에서 사진 고르기';
+  renderPhotoList();
+  $('posWrap').classList.toggle('hidden', !c.photos.length);
   if(document.activeElement !== $('title')) $('title').value = c.title || '';
   if(document.activeElement !== $('body')) $('body').value = c.body || '';
-  $('pos').value = c.pos ?? 50;
+  $('pos').value = c.pos;
+  const tv = Math.round(c.tScale * 100);
+  $('tsize').value = tv; $('tsizeVal').textContent = tv + '%';
+  document.querySelectorAll('#fonts button').forEach(b => b.classList.toggle('on', b.dataset.f === c.font));
+  document.querySelectorAll('#colors .sw').forEach(b => b.classList.toggle('on', (b.dataset.c || null) === c.color));
   $('prev').disabled = cur === 0;
   $('next').disabled = cur === state.cards.length - 1;
-  $('handle').value = state.handle || '';
+  if(document.activeElement !== $('handle')) $('handle').value = state.handle || '';
   $('showPage').checked = !!state.showPage;
-  document.querySelectorAll('.sw').forEach(s => s.classList.toggle('on', s.dataset.c === state.hl));
+  document.querySelectorAll('#swatches .sw').forEach(s => s.classList.toggle('on', s.dataset.c === state.hl));
 }
 
 function select(i){
@@ -602,7 +922,8 @@ function select(i){
 ========================================= */
 function addCard(){
   if(state.cards.length >= 10){ toast('인스타는 한 번에 10장까지 올릴 수 있어요'); return; }
-  state.cards.splice(cur + 1, 0, { id:newId(), type:'photo', img:null, pos:50, title:'', body:'' });
+  const base = state.cards[cur];
+  state.cards.splice(cur + 1, 0, fixCard({ id:newId(), type:'photo', title:'', body:'', font:base.font, color:base.color }));
   cur++; save(); scheduleAll();
   setTimeout(() => $('strip').scrollTo({left:9999, behavior:'smooth'}), 50);
 }
@@ -614,23 +935,50 @@ function moveCard(d){
 }
 function dupCard(){
   if(state.cards.length >= 10){ toast('인스타는 한 번에 10장까지 올릴 수 있어요'); return; }
-  state.cards.splice(cur + 1, 0, {...state.cards[cur], id:newId()});
+  const c = state.cards[cur];
+  state.cards.splice(cur + 1, 0, {...c, id:newId(), photos:[...c.photos]});
   cur++; save(); scheduleAll(); toast('카드를 복사했어요');
 }
 function delCard(){
   if(state.cards.length === 1){ toast('카드는 최소 1장은 있어야 해요'); return; }
   if(!confirm(`${cur + 1}번 카드를 지울까요?`)) return;
-  state.cards.splice(cur, 1);
+  const gone = state.cards.splice(cur, 1)[0];
+  gone.photos.forEach(dropIfUnused);
   cur = Math.min(cur, state.cards.length - 1);
   save(); scheduleAll(); toast('카드를 지웠어요');
 }
 
 /* =========================================
+   본문 글자 꾸미기
+========================================= */
+function wrapSel(open, close, msg){
+  const ta = $('body'), s = ta.selectionStart, e = ta.selectionEnd;
+  if(s === e){ toast('먼저 꾸밀 글자를 길게 눌러 선택해 주세요'); ta.focus(); return; }
+  const v = ta.value;
+  ta.value = v.slice(0, s) + open + v.slice(s, e) + close + v.slice(e);
+  state.cards[cur].body = ta.value; save(); scheduleMain();
+  toast(msg);
+}
+function clearSel(){
+  const ta = $('body'), s = ta.selectionStart, e = ta.selectionEnd;
+  if(s === e){ toast('꾸밈을 지울 글자를 길게 눌러 선택해 주세요'); ta.focus(); return; }
+  const v = ta.value;
+  ta.value = v.slice(0, s) + stripTags(v.slice(s, e)) + v.slice(e);
+  state.cards[cur].body = ta.value; save(); scheduleMain();
+  toast('꾸밈을 지웠어요');
+}
+
+/* =========================================
    이미지 만들기 / 저장 / 인스타 공유
 ========================================= */
-async function makeFiles(){
+async function prepareDraw(){
   await waitImages();
   try{ await document.fonts.ready; }catch(e){}
+  await allFonts();
+}
+
+async function makeFiles(){
+  await prepareDraw();
   const stamp = new Date().toISOString().slice(0,10).replace(/-/g,'');
   const files = [];
   for(let i = 0; i < state.cards.length; i++){
@@ -659,7 +1007,7 @@ async function onSave(){
     await downloadAll(files);
     toast(`${files.length}장을 저장했어요. 갤러리 앱의 Download 폴더를 확인하세요`);
   }catch(e){ console.error(e); toast('저장 중 문제가 생겼어요. 다시 눌러 주세요'); }
-  btn.disabled = false; btn.textContent = '갤러리에 저장';
+  btn.disabled = false; btn.textContent = '갤러리 저장';
 }
 
 async function onShare(){
@@ -673,9 +1021,156 @@ async function onShare(){
       toast('이 브라우저는 바로 공유가 안 돼서 갤러리에 저장했어요. 인스타에서 사진을 골라 올려주세요');
     }
   }catch(e){
-    if(e && e.name !== 'AbortError'){ console.error(e); toast('공유 중 문제가 생겼어요. [갤러리에 저장]을 써 주세요'); }
+    if(e && e.name !== 'AbortError'){ console.error(e); toast('공유 중 문제가 생겼어요. [갤러리 저장]을 써 주세요'); }
   }
-  btn.disabled = false; btn.textContent = '인스타에 올리기';
+  btn.disabled = false; btn.textContent = '인스타 올리기';
+}
+
+/* =========================================
+   카드북 (책 모양으로 묶어 링크 공유)
+========================================= */
+let bookLink = '';
+
+function bookTitle(){
+  return stripTags(state.cards[0].title).replace(/\s+/g, ' ').trim().slice(0, 80) || '카드북';
+}
+
+// 책 표지 그림 (인스타 스토리·미리보기용)
+function drawBook(ctx){
+  drawCard(offCtx, 0);
+  const n = state.cards.length;
+  ctx.clearRect(0, 0, W, H);
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#EFEBE4'); g.addColorStop(1, '#E0D9CE');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  const bw = 720, bh = 900, bx = (W - bw) / 2 - 12, by = 140;
+  // 책장 두께
+  for(let k = 5; k >= 1; k--){
+    ctx.fillStyle = k % 2 ? '#FBF8F2' : '#DCD5C9';
+    roundRect(ctx, bx + k * 5, by + k * 4, bw, bh, 12); ctx.fill();
+  }
+  // 그림자
+  ctx.save();
+  ctx.shadowColor = 'rgba(40,30,20,.35)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 28;
+  ctx.fillStyle = '#ffffff'; roundRect(ctx, bx, by, bw, bh, 12); ctx.fill();
+  ctx.restore();
+  // 표지 + 책등
+  ctx.save();
+  roundRect(ctx, bx, by, bw, bh, 12); ctx.clip();
+  ctx.drawImage(off, bx, by, bw, bh);
+  const s = ctx.createLinearGradient(bx, 0, bx + 70, 0);
+  s.addColorStop(0, 'rgba(0,0,0,.45)'); s.addColorStop(.3, 'rgba(255,255,255,.2)');
+  s.addColorStop(.5, 'rgba(0,0,0,.15)'); s.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = s; ctx.fillRect(bx, by, 70, bh);
+  ctx.restore();
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#3F3D44'; ctx.font = `800 44px ${FONT}`;
+  ctx.fillText(`${n}장의 카드북`, W / 2, by + bh + 120);
+  ctx.fillStyle = '#857F74'; ctx.font = `500 32px ${FONT}`;
+  ctx.fillText('링크를 눌러 한 장씩 넘겨보세요', W / 2, by + bh + 172);
+  if(state.handle){ ctx.font = `600 28px ${FONT}`; ctx.fillText(state.handle, W / 2, H - 36); }
+  ctx.textAlign = 'left';
+}
+
+async function openSheet(){
+  $('sheet').classList.remove('hidden');
+  $('step1').classList.remove('hidden');
+  $('step2').classList.add('hidden');
+  $('bookStatus').textContent = '';
+  $('makeBook').disabled = false;
+  try{
+    await prepareDraw();
+    drawBook($('bookPrev').getContext('2d'));
+  }catch(e){ console.error(e); }
+}
+function closeSheet(){ $('sheet').classList.add('hidden'); }
+
+function renderPages(q){
+  const small = document.createElement('canvas'); small.width = 864; small.height = 1080;
+  const sctx = small.getContext('2d');
+  const pages = [];
+  for(let i = 0; i < state.cards.length; i++){
+    drawCard(offCtx, i);
+    sctx.clearRect(0, 0, 864, 1080);
+    sctx.drawImage(off, 0, 0, 864, 1080);
+    pages.push(small.toDataURL('image/jpeg', q));
+  }
+  return pages;
+}
+
+async function makeBook(){
+  const btn = $('makeBook'); btn.disabled = true;
+  const st = $('bookStatus');
+  try{
+    st.textContent = '카드를 책으로 묶는 중…';
+    await prepareDraw();
+    let pages = null;
+    for(const q of [0.82, 0.7, 0.58]){
+      pages = renderPages(q);
+      if(pages.reduce((a, p) => a + p.length, 0) < 8e6) break;
+    }
+    const id = newId('b');
+    st.textContent = '인터넷에 올리는 중… (사진이 많으면 조금 걸려요)';
+    const res = await fetch(`${DB_URL}/shares/cardbox/${id}.json`, {
+      method: 'PUT',
+      body: JSON.stringify({ v:1, title: bookTitle(), handle: state.handle || '', n: pages.length, createdAt: Date.now(), pages })
+    });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    bookLink = new URL('view.html?id=' + id, location.href).href;
+    $('bookLink').value = bookLink;
+    $('step1').classList.add('hidden');
+    $('step2').classList.remove('hidden');
+    st.textContent = '카드북이 만들어졌어요!';
+  }catch(e){
+    console.error(e);
+    st.textContent = navigator.onLine === false
+      ? '인터넷이 연결되어 있지 않아요. 연결 후 다시 눌러 주세요.'
+      : '올리지 못했어요 (' + (e.message || '알 수 없는 문제') + '). 잠시 뒤 다시 눌러 주세요.';
+    btn.disabled = false;
+  }
+}
+
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(e){
+    try{ const i = $('bookLink'); i.focus(); i.select(); return document.execCommand('copy'); }
+    catch(e2){ return false; }
+  }
+}
+
+async function onCopyLink(){
+  if(!bookLink) return;
+  toast(await copyText(bookLink) ? '링크를 복사했어요' : '링크 칸을 길게 눌러 복사해 주세요');
+}
+
+async function onSendLink(){
+  if(!bookLink) return;
+  const title = bookTitle();
+  try{
+    if(navigator.share){
+      await navigator.share({ title, text: `📖 ${title}\n눌러서 한 장씩 넘겨보세요`, url: bookLink });
+    }else{
+      await onCopyLink();
+    }
+  }catch(e){ if(e && e.name !== 'AbortError') onCopyLink(); }
+}
+
+async function onCoverInsta(){
+  if(!bookLink) return;
+  const copied = await copyText(bookLink);
+  try{
+    const blob = await new Promise(r => $('bookPrev').toBlob(r, 'image/jpeg', 0.95));
+    const file = new File([blob], 'cardbook_cover.jpg', {type:'image/jpeg'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      toast(copied ? '링크를 복사해 뒀어요. 스토리에서 링크 스티커에 붙여넣으세요' : '스토리에 올린 뒤 링크 스티커를 붙여주세요');
+      await navigator.share({files:[file]});
+    }else{
+      await downloadAll([file]);
+      toast('표지를 갤러리에 저장했어요. 인스타 스토리에 올린 뒤 링크 스티커를 붙여주세요');
+    }
+  }catch(e){ if(e && e.name !== 'AbortError'){ console.error(e); toast('표지를 만들지 못했어요. 다시 눌러 주세요'); } }
 }
 
 /* =========================================
@@ -707,38 +1202,69 @@ function bind(){
     state.cards[cur].type = b.dataset.type; save(); scheduleAll();
   }));
 
-  $('pick').addEventListener('click', () => $('file').click());
+  // 사진
   $('file').addEventListener('change', async e => {
-    const f = e.target.files && e.target.files[0];
+    const files = e.target.files ? [...e.target.files] : [];
     e.target.value = '';
-    if(!f) return;
-    try{
-      toast('사진을 넣는 중…');
-      state.cards[cur].img = await shrinkPhoto(f);
-      state.cards[cur].pos = 50;
-      save(); scheduleAll(); toast('사진을 넣었어요');
-    }catch(err){ console.error(err); toast('이 사진은 열 수 없어요. 다른 사진을 골라 주세요'); }
+    if(files.length) await addPhotos(files);
   });
-  $('unpick').addEventListener('click', () => { state.cards[cur].img = null; save(); scheduleAll(); });
   $('pos').addEventListener('input', e => { state.cards[cur].pos = +e.target.value; save(); scheduleMain(); });
 
+  // 제목
   $('title').addEventListener('input', e => { state.cards[cur].title = e.target.value; save(); scheduleMain(); });
-  $('body').addEventListener('input', e => { state.cards[cur].body = e.target.value; save(); scheduleMain(); });
-
-  $('boldBtn').addEventListener('click', () => {
-    const ta = $('body'), s = ta.selectionStart, en = ta.selectionEnd;
-    if(s === en){ toast('먼저 굵게 할 문장을 길게 눌러 선택해 주세요'); ta.focus(); return; }
-    const v = ta.value;
-    ta.value = v.slice(0, s) + '**' + v.slice(s, en) + '**' + v.slice(en);
-    state.cards[cur].body = ta.value; save(); scheduleMain();
-    toast('굵게 만들었어요');
+  $('tsize').addEventListener('input', e => {
+    state.cards[cur].tScale = +e.target.value / 100;
+    $('tsizeVal').textContent = e.target.value + '%';
+    save(); scheduleMain();
   });
 
+  // 본문
+  $('body').addEventListener('input', e => { state.cards[cur].body = e.target.value; save(); scheduleMain(); });
+  $('boldBtn').addEventListener('click', () => wrapSel('**', '**', '굵게 만들었어요'));
+  const inks = $('inks');
+  INK_NAMES.forEach(name => {
+    const b = document.createElement('button');
+    b.className = 'ink'; b.style.background = INK[name];
+    b.setAttribute('aria-label', `고른 글자 ${name}색으로`);
+    b.addEventListener('click', () => wrapSel(`[${name}]`, '[/]', `${name}색으로 칠했어요`));
+    inks.append(b);
+  });
+  const clr = document.createElement('button');
+  clr.className = 'btn'; clr.textContent = '꾸밈 지우기';
+  clr.addEventListener('click', clearSel);
+  inks.append(clr);
+
+  // 글씨체
+  const fonts = $('fonts');
+  FONT_ORDER.forEach(k => {
+    const b = document.createElement('button');
+    b.dataset.f = k; b.textContent = FONTS[k].name;
+    b.style.fontFamily = FONTS[k].fam;
+    if(k === 'pen') b.style.fontSize = '19px';
+    b.addEventListener('click', () => {
+      state.cards[cur].font = k; save(); scheduleAll();
+      ensureFont(FONTS[k].fam, stripTags(state.cards[cur].body));
+    });
+    fonts.append(b);
+  });
+
+  // 본문 전체 글자색
+  const colors = $('colors');
+  BODY_COLORS.forEach(c => {
+    const b = document.createElement('button');
+    if(c){ b.className = 'sw'; b.style.background = c; b.dataset.c = c; b.setAttribute('aria-label', '본문 색 ' + c); }
+    else { b.className = 'sw auto'; b.textContent = '기본'; b.setAttribute('aria-label', '본문 기본색'); }
+    b.addEventListener('click', () => { state.cards[cur].color = c; save(); scheduleAll(); });
+    colors.append(b);
+  });
+
+  // 카드 정리
   $('left').addEventListener('click', () => moveCard(-1));
   $('right').addEventListener('click', () => moveCard(1));
   $('dup').addEventListener('click', dupCard);
   $('del').addEventListener('click', delCard);
 
+  // 전체 설정
   const sw = $('swatches');
   COLORS.forEach(c => {
     const b = document.createElement('button');
@@ -746,18 +1272,30 @@ function bind(){
     b.addEventListener('click', () => { state.hl = c; save(); scheduleAll(); });
     sw.append(b);
   });
-
   $('handle').addEventListener('input', e => { state.handle = e.target.value; save(); scheduleMain(); });
   $('handle').addEventListener('change', () => scheduleAll());
   $('showPage').addEventListener('change', e => { state.showPage = e.target.checked; save(); scheduleAll(); });
 
-  $('reset').addEventListener('click', () => {
+  $('reset').addEventListener('click', async () => {
     if(!confirm('지금 만든 카드가 모두 지워져요. 새로 시작할까요?')) return;
-    state = defaultState(); cur = 0; save(); scheduleAll(); toast('새로 시작해요');
+    Object.keys(photoMap).forEach(k => { delete photoMap[k]; delete imgCache[k]; });
+    if(!noIDB){ try{ await idbClear(); }catch(e){} }
+    state = defaultState(); cur = 0; photoSig = ''; saveNow(); scheduleAll(); toast('새로 시작해요');
   });
 
+  // 하단 버튼
   $('saveBtn').addEventListener('click', onSave);
   $('shareBtn').addEventListener('click', onShare);
+  $('bookBtn').addEventListener('click', openSheet);
+
+  // 카드북 창
+  $('makeBook').addEventListener('click', makeBook);
+  $('copyLink').addEventListener('click', onCopyLink);
+  $('sendLink').addEventListener('click', onSendLink);
+  $('coverInsta').addEventListener('click', onCoverInsta);
+  $('sheetClose').addEventListener('click', closeSheet);
+  $('sheet').addEventListener('click', e => { if(e.target === $('sheet')) closeSheet(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSheet(); });
 }
 
 /* =========================================
@@ -801,21 +1339,22 @@ function setupInstall(){
 /* =========================================
    시작
 ========================================= */
-try{
-  state = load();
-  bind();
-  setupInstall();
-  scheduleAll();
-  // 글꼴이 다 내려오면 다시 그리기
-  Promise.all([
-    document.fonts.load(`800 64px Pretendard`),
-    document.fonts.load(`500 40px Pretendard`),
-    document.fonts.load(`600 40px Pretendard`)
-  ]).then(() => scheduleAll()).catch(() => {});
-}catch(e){
-  console.error(e);
-  alert('앱을 여는 중 문제가 생겼어요. 새로고침 해 주세요.');
-}
+(async () => {
+  try{
+    state = load();
+    state.cards.forEach(fixCard);
+    bind();
+    setupInstall();
+    scheduleAll();
+    await initPhotos();
+    scheduleAll();
+    try{ await document.fonts.load(`800 64px Pretendard`); await document.fonts.load(`500 40px Pretendard`); }catch(e){}
+    scheduleAll();
+  }catch(e){
+    console.error(e);
+    alert('앱을 여는 중 문제가 생겼어요. 새로고침 해 주세요.');
+  }
+})();
 </script>
 </body>
 </html>
